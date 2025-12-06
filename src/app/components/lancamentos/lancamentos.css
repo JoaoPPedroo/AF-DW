@@ -1,0 +1,255 @@
+/* Paleta de cores principal */
+:root {
+  --roxo: #6a0dad;
+  --roxo-light: #8c3bed;
+  --roxo-dark: #4b087d;
+
+  --fundo: #f5f3f7;
+  --texto: #2a2a2a;
+  --branco: #ffffff;
+
+  /* Cores por categoria */
+  --cor-alimentacao: #ff7043;
+  --cor-farmacia: #66bb6a;
+  --cor-roupas: #42a5f5;
+  --cor-compra_online: #ab47bc;
+  --cor-mercado: #ffa726;
+  --cor-lazer: #26c6da;
+  --cor-academia: #ef5350;
+  --cor-esporte: #29b6f6;
+  --cor-estetica: #ec407a;
+  --cor-saque: #5e35b1;
+  --cor-deposito: #43a047;
+  --cor-salario: #2e7d32;
+}
+
+/* Estilos gerais */
+
+body {
+  background: var(--fundo);
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--texto);
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  color: var(--roxo-dark);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: var(--roxo);
+  border-left: 5px solid var(--roxo);
+  padding-left: 10px;
+}
+
+/* Seções */
+
+section {
+  background: var(--branco);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px auto;
+  width: 80%;
+  box-shadow: 0 4px 10px #0001;
+}
+
+/* Formulários */
+
+form div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  font-size: 15px;
+}
+
+input:focus, select:focus {
+  border-color: var(--roxo-light);
+  outline: none;
+  box-shadow: 0 0 3px var(--roxo-light);
+}
+
+/* Botões */
+
+button {
+  background: var(--roxo);
+  color: var(--branco);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: var(--roxo-light);
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Botão excluir */
+button.excluir {
+  background: #d32f2f;
+  margin-left: 10px;
+}
+
+button.excluir:hover {
+  background: #f44336;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: var(--branco);
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-left: 8px solid var(--roxo);
+  box-shadow: 0 2px 6px #0001;
+}
+
+
+li.alimentacao { border-color: var(--cor-alimentacao); }
+li.farmacia { border-color: var(--cor-farmacia); }
+li.roupas { border-color: var(--cor-roupas); }
+li.compra_online { border-color: var(--cor-compra_online); }
+li.mercado { border-color: var(--cor-mercado); }
+li.lazer { border-color: var(--cor-lazer); }
+li.academia { border-color: var(--cor-academia); }
+li.esporte { border-color: var(--cor-esporte); }
+li.estetica { border-color: var(--cor-estetica); }
+li.saque { border-color: var(--cor-saque); }
+li.deposito { border-color: var(--cor-deposito); }
+li.salario { border-color: var(--cor-salario); }
+
+/* Cabeçalho da lista */
+.lista-cabecalho {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr 0.8fr;
+  background: #4b0082;
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* Cada item da lista */
+.linha-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr 0.8fr;
+  align-items: center;
+  padding: 18px 14px;
+  margin-bottom: 10px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Botão */
+.linha-item .btn-excluir {
+  background: #6500b7;
+  border: none;
+  padding: 8px 18px;
+  color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.linha-item .btn-excluir:hover {
+  background: #54009b;
+}
+
+/* Cores das categorias (já existentes no seu CSS) */
+.linha-item.alimentacao { border-left: 8px solid #c56512; }
+.linha-item.farmacia { border-left: 8px solid #00A1FF; }
+.linha-item.roupas { border-left: 8px solid #FF4B4B; }
+.linha-item.compra_online { border-left: 8px solid #bc0a66; }
+.linha-item.mercado { border-left: 8px solid #ceab0f; }
+.linha-item.lazer { border-left: 8px solid #54bfdd; }
+.linha-item.academia { border-left: 8px solid #1808d0; }
+.linha-item.esporte { border-left: 8px solid #028215; }
+.linha-item.estetica { border-left: 8px solid #ea0716; }
+.linha-item.saque { border-left: 8px solid #C0392B; }
+.linha-item.deposito { border-left: 8px solid #037e66; }
+.linha-item.salario { border-left: 8px solid #2ECC71; }
+
+
+/* Cor da fonte por categoria */
+.alimentacao {
+  color: #c56512 !important;
+}
+
+.farmacia {
+  color: #00A1FF !important;
+}
+
+.roupas {
+  color: #FF4B4B !important;
+}
+
+.compra_online {
+  color: #bc0a66 !important;
+}
+
+.mercado {
+  color: #ceab0f !important;
+}
+
+.lazer {
+  color: #54bfdd !important;
+}
+
+.academia {
+  color: #1808d0 !important;
+}
+
+.esporte {
+  color: #028215 !important;
+}
+
+.estetica {
+  color: #ea0716 !important;
+}
+
+.saque {
+  color: #C0392B !important;
+}
+
+.deposito {
+  color: #037e66 !important;
+}
+
+.salario {
+  color: #2ECC71 !important;
+}
+
+
+
+

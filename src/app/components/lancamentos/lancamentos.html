@@ -1,0 +1,106 @@
+<h1>Gerenciador de Lançamentos Bancários</h1>
+<h2>Saldo total: R$ {{ saldoTotal }}</h2>
+<section>
+  <h2>Novo lançamento</h2>
+  <form (ngSubmit)="criar()">
+    <div>
+      <label>Data de lançamento</label>
+      <input [(ngModel)] = "data_lanc" type="date" id="data_lanc" name="data">
+    </div>
+
+    <div>
+      <label>Valor (R$)</label>
+      <input [(ngModel)] = "valor" type="number" id="valor" name="valor">
+    </div>
+
+    <div>
+      <label>Categoria</label>
+      <select [(ngModel)] = "categoria" name="categoria" id="categoria">
+        <option value="alimentacao">Alimentação</option>
+        <option value="farmacia">Farmácia</option>
+        <option value="roupas">Roupas</option>
+        <option value="compra_online">Compras Online</option>
+        <option value="mercado">Mercado</option>
+        <option value="lazer">Lazer</option>
+        <option value="academia">Academia</option>
+        <option value="esporte">Esporte</option>
+        <option value="estetica">Estética</option>
+        <option value="saque">Saque</option>
+        <option value="deposito">Depósito</option>
+        <option value="salario">Salário</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Descrição</label>
+      <input [(ngModel)] = "descricao" type="text" id="descricao" name="descricao">
+    </div>
+
+    <button type="submit" [disabled]="salvando">Salvar</button>
+  </form>
+
+  @if (erro)  { <p style="color:red">{{ erro }}</p> }
+</section>
+
+<hr>
+
+<section>
+  <h2>Lista</h2>
+  <button (click)="carregar()" [disabled]="carregando"> Recarregar </button>
+  <p></p>
+  <p>Escolha uma categoria: </p>
+  <select [(ngModel)]="categoriaFiltro" (change)="filtrarPorCategoria()">
+  <option value="">Todas</option>
+  <option value="alimentacao">Alimentação</option>
+  <option value="farmacia">Farmácia</option>
+  <option value="roupas">Roupas</option>
+  <option value="compra_online">Compras online</option>
+  <option value="mercado">Mercado</option>
+  <option value="lazer">Lazer</option>
+  <option value="academia">Academia</option>
+  <option value="esporte">Esporte</option>
+  <option value="estetica">Estética</option>
+  <option value="saque">Saque</option>
+  <option value="deposito">Depósito</option>
+  <option value="salario">Salário</option>
+  </select>
+  <p></p>
+  <div class="lista-cabecalho">
+    <span>Data</span>
+    <span>Valor</span>
+    <span>Categoria</span>
+    <span>Descrição</span>
+    <span>Ações</span>
+  </div>
+  @if (carregando) {
+    <p>Carregando...</p>
+  } @else {
+    @if (lancamentos.length === 0) {
+      <p>Nenhum lançamento</p>
+    } @else {
+      <ul>
+        @for (l of lancamentos; track l._id) {
+          <li class="linha-item {{ l.categoria }}">
+            <span>
+              {{ l.data_lanc | date: 'dd/MM/yyyy' }}
+            </span>
+            <span>
+              @if (l.categoria !== 'salario' && l.categoria !== 'deposito') {
+                -R$ {{ l.valor | number:'1.2-2' }}
+              } @else {
+                +R$ {{ l.valor | number:'1.2-2' }}
+              }
+            </span>
+            <span class="{{ l.categoria }}">
+              {{ categoriaLabels[l.categoria] }}
+            </span>
+            <span>
+              {{ l.descricao }}
+            </span>
+            <button (click)="excluir(l._id!)">Excluir</button>
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>
